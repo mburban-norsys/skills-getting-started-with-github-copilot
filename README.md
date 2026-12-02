@@ -53,7 +53,7 @@ automatiquement.
 ### Tests
 
 ```bash
-python -m unittest discover -s tests -p 'test_unregister.py'
+python -m pytest tests -v
 node --test tests/test_activity_refresh.js
 ```
 

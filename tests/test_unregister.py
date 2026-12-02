@@ -1,48 +1,50 @@
-import copy
-import unittest
-
-from fastapi.testclient import TestClient
-
-from src.app import activities, app
+import pytest
 
 
-class UnregisterTests(unittest.TestCase):
-    def setUp(self):
-        self.original_activities = copy.deepcopy(activities)
-        self.client = TestClient(app)
+def test_unregister_removes_only_the_selected_participant(client):
+    # Arrange
+    email = "test+student@mergington.edu"
+    client.post("/activities/Chess%20Club/signup", params={"email": email})
 
-    def tearDown(self):
-        activities.clear()
-        activities.update(self.original_activities)
-        self.client.close()
+    # Act
+    response = client.delete(
+        "/activities/Chess%20Club/signup", params={"email": email}
+    )
 
-    def test_unregister_removes_only_the_selected_participant(self):
-        email = "test+student@mergington.edu"
-        activities["Chess Club"]["participants"].append(email)
+    # Assert
+    assert response.status_code == 200
+    participants = client.get("/activities").json()["Chess Club"]["participants"]
+    assert email not in participants
+    assert "michael@mergington.edu" in participants
 
-        response = self.client.delete(
-            "/activities/Chess%20Club/signup", params={"email": email}
-        )
 
-        self.assertEqual(response.status_code, 200)
-        self.assertNotIn(email, activities["Chess Club"]["participants"])
-        self.assertIn("michael@mergington.edu", activities["Chess Club"]["participants"])
+@pytest.mark.parametrize(
+    ("activity", "email", "detail"),
+    [
+        ("Unknown", "student@mergington.edu", "Activity not found"),
+        ("Chess Club", "student@mergington.edu", "Student not signed up for this activity"),
+    ],
+)
+def test_unregister_unknown_activity_or_participant(client, activity, email, detail):
+    # Arrange
+    before = client.get("/activities").json()
 
-    def test_unregister_unknown_activity_or_participant(self):
-        unknown_activity = self.client.delete(
-            "/activities/Unknown/signup", params={"email": "student@mergington.edu"}
-        )
-        unknown_participant = self.client.delete(
-            "/activities/Chess%20Club/signup", params={"email": "student@mergington.edu"}
-        )
+    # Act
+    response = client.delete(f"/activities/{activity}/signup", params={"email": email})
 
-        self.assertEqual(unknown_activity.status_code, 404)
-        self.assertEqual(unknown_activity.json()["detail"], "Activity not found")
-        self.assertEqual(unknown_participant.status_code, 404)
-        self.assertEqual(
-            unknown_participant.json()["detail"], "Student not signed up for this activity"
-        )
-        self.assertEqual(
-            activities["Chess Club"]["participants"],
-            self.original_activities["Chess Club"]["participants"],
-        )
+    # Assert
+    assert response.status_code == 404
+    assert response.json()["detail"] == detail
+    assert client.get("/activities").json() == before
+
+
+def test_unregister_requires_email(client):
+    # Arrange
+    before = client.get("/activities").json()
+
+    # Act
+    response = client.delete("/activities/Chess%20Club/signup")
+
+    # Assert
+    assert response.status_code == 422
+    assert client.get("/activities").json() == before

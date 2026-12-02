@@ -1,64 +1,35 @@
-# Getting Started with GitHub Copilot
+<div align="center">
 
-<img src="https://octodex.github.com/images/Professortocat_v2.png" align="right" height="200px" />
+# 🎉 Congratulations mburban-norsys! 🎉
 
-Hey mburban-norsys!
+<img src="https://octodex.github.com/images/welcometocat.png" height="200px" />
 
-Mona here. I'm done preparing your exercise. Hope you enjoy! 💚
+### 🌟 You've successfully completed the exercise! 🌟
 
-Remember, it's self-paced so feel free to take a break! ☕️
+## 🚀 Share Your Success!
 
-[![](https://img.shields.io/badge/Go%20to%20Exercise-%E2%86%92-1f883d?style=for-the-badge&logo=github&labelColor=197935)](https://github.com/mburban-norsys/skills-getting-started-with-github-copilot/issues/1)
+**Show off your new skills and inspire others!**
 
-## Description technique
+<a href="https://twitter.com/intent/tweet?text=I%20just%20completed%20the%20%22Getting%20Started%20with%20GitHub%20Copilot%22%20GitHub%20Skills%20hands-on%20exercise!%20%F0%9F%8E%89%0A%0Ahttps%3A%2F%2Fgithub.com%2Fmburban-norsys%2Fskills-getting-started-with-github-copilot%0A%0A%23GitHubSkills%20%23OpenSource%20%23GitHubLearn" target="_blank" rel="noopener noreferrer">
+  <img src="https://img.shields.io/badge/Share%20on%20X-1da1f2?style=for-the-badge&logo=x&logoColor=white" alt="Share on X" />
+</a>
+<a href="https://bsky.app/intent/compose?text=I%20just%20completed%20the%20%22Getting%20Started%20with%20GitHub%20Copilot%22%20GitHub%20Skills%20hands-on%20exercise!%20%F0%9F%8E%89%0A%0Ahttps%3A%2F%2Fgithub.com%2Fmburban-norsys%2Fskills-getting-started-with-github-copilot%0A%0A%23GitHubSkills%20%23OpenSource%20%23GitHubLearn" target="_blank" rel="noopener noreferrer">
+  <img src="https://img.shields.io/badge/Share%20on%20Bluesky-0085ff?style=for-the-badge&logo=bluesky&logoColor=white" alt="Share on Bluesky" />
+</a>
+<a href="https://www.linkedin.com/feed/?shareActive=true&text=I%20just%20completed%20the%20%22Getting%20Started%20with%20GitHub%20Copilot%22%20GitHub%20Skills%20hands-on%20exercise!%20%F0%9F%8E%89%0A%0Ahttps%3A%2F%2Fgithub.com%2Fmburban-norsys%2Fskills-getting-started-with-github-copilot%0A%0A%23GitHubSkills%20%23OpenSource%20%23GitHubLearn" target="_blank" rel="noopener noreferrer">
+  <img src="https://img.shields.io/badge/Share%20on%20LinkedIn-0077b5?style=for-the-badge&logo=linkedin&logoColor=white" alt="Share on LinkedIn" />
+</a>
 
-L'application Mergington High School permet de consulter des activités
-extrascolaires, d'inscrire des participants et de les désinscrire.
+### 🎯 What's Next?
 
-### Architecture
+**Keep the momentum going!**
 
-- **Backend** : [src/app.py](src/app.py) expose une API Python avec FastAPI et
-  sert les fichiers statiques. Uvicorn exécute l'application.
-- **Frontend** : [src/static/](src/static/) contient une page HTML, ses styles
-  CSS et du JavaScript natif. Le navigateur utilise l'API pour afficher les
-  activités et actualiser les listes de participants.
-- **Données** : les activités et leurs participants sont stockés dans un
-  dictionnaire en mémoire, sans base de données. Les modifications sont
-  perdues au redémarrage du serveur.
-- **Exercice** : [.github/steps/](.github/steps/) contient les instructions et
-  [.github/workflows/](.github/workflows/) les workflows GitHub Actions.
+[![](https://img.shields.io/badge/Return%20to%20Exercise-%E2%86%92-1f883d?style=for-the-badge&logo=github&labelColor=197935)](https://github.com/mburban-norsys/skills-getting-started-with-github-copilot/issues/1)
+[![GitHub Skills](https://img.shields.io/badge/Explore%20GitHub%20Skills-000000?style=for-the-badge&logo=github&logoColor=white)](https://learn.github.com/skills)
 
-### Exécution
+*There's no better way to learn than building things!* 🚀
 
-Depuis la racine du dépôt, avec Python installé :
-
-```bash
-python -m pip install -r requirements.txt
-python -m uvicorn src.app:app --reload
-```
-
-Ouvrir <http://localhost:8000/> pour l'application ou
-<http://localhost:8000/docs> pour la documentation interactive de l'API.
-Le dev container fourni utilise Python 3.13 et installe les dépendances
-automatiquement.
-
-### API
-
-| Méthode | Route | Fonction |
-| --- | --- | --- |
-| GET | `/activities` | Liste les activités et leurs participants. |
-| POST | `/activities/{activity_name}/signup?email=...` | Inscrit un participant ; un doublon renvoie une erreur 400. |
-| DELETE | `/activities/{activity_name}/signup?email=...` | Désinscrit un participant ; une activité ou un participant introuvable renvoie une erreur 404. |
-
-### Tests
-
-```bash
-python -m pytest tests -v
-node --test tests/test_activity_refresh.js
-```
-
-Le second test nécessite Node.js. Les dépendances Python de l'application sont
-listées dans [requirements.txt](requirements.txt).
+</div>
 
 ---
 
